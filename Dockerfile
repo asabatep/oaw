@@ -37,4 +37,4 @@ RUN rpm --import https://yum.corretto.aws/corretto.key && \
     dnf -y clean all
 COPY --from=build /oaw/portal/target/oaw.war /var/lib/tomcat/webapps
 COPY ./tomcat-entrypoint.sh /tomcat-entrypoint.sh
-ENTRYPOINT /tomcat-entrypoint.sh
+ENTRYPOINT ["/tomcat-entrypoint.sh"]
